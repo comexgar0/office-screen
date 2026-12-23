@@ -77,6 +77,11 @@
   button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:12px;font-weight:600;background:var(--ink);color:#fff;cursor:pointer}
   button:disabled{background:var(--ink4);cursor:default}
   .note{font-size:9.5px;line-height:14px;color:var(--ink2);margin:0}
+  .empty{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 6px}
+  .empty svg{width:44px;height:44px}
+  .empty p{margin:0;font-size:11.5px;line-height:17px;color:var(--ink2)}
+  .empty p.sub{font-size:10.5px;line-height:15px;color:var(--ink4)}
+  a.primary{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:600;background:var(--ink);color:#fff}
 
   /* الشخصية */
   .fig{width:74px;height:auto;flex:none}
@@ -138,7 +143,7 @@
         <div class="id" style="flex:1">
           <div class="who"><span class="name">المدير العام</span><span class="chip working"><i></i>شغال</span></div>
           <p class="role">أنا — بستقبل أوامرك، أوزّعها على المكاتب، وأتابع التنفيذ</p>
-          <p class="task">مفيش رسالة جاية من الشاشة دي لسه.</p>
+          <p class="task">الأوامر بتوصلني من شاشة الإرسال، وهنا بتشوف الشغل بيتحرك.</p>
         </div>
         <div class="board">
           <div><span>شغالين</span><b>٢</b></div>
@@ -258,23 +263,17 @@
     </div>
 
     <aside class="chat">
-      <div class="chat-head"><b>الشات</b><span>آخر رسالة ١٠:٣٥ ص</span></div>
-      <p class="thread-label">آخر ٦ رسايل من تليجرام</p>
+      <div class="chat-head"><b>الشات</b><span>مع المدير العام</span></div>
       <div class="thread" id="thread">
-        <div class="b me"><p>لا انت فهمتنى غلط انا اقصد انا عايز اعمل شركة وانت المدير العام ومعاك المساعدين بتوعك هما موظفين الشركة وانا بدى اوامر واشوفكم وانتو بتتحركو وبتنفذو المهام دى مربع كبير على الشاشه مقسم الى مكاتب وكل مكتب فيه موظف وانا بكتب اوامر وانت بتنفذها مع التيم بتاعك</p><time>١٠:٣١ ص</time></div>
-        <div class="b gm"><p>آه فهمت دلوقتي، وأنا اللي فهمت غلط. انت مش عايز موقع شركة، انت عايز المكتب نفسه على الشاشة: مربع كبير مقسّم مكاتب، كل مكتب فيه واحد من التيم، أنا المدير العام، وانت بتكتب الأمر وتشوفنا بنتحرك وننفذ. هعملها. وحاجة واحدة لازم أقولها من دلوقتي: الصفحة نفسها مش هتقدر تشغّلني، اللي هيحصل إن الأمر اللي تكتبه يوصلني على طول وأنا أنفذه، والشاشة بتتحرك على اللي بيحصل فعلاً.</p><time>١٠:٣١ ص</time></div>
-        <div class="b me"><p>مينفعش الشاشه دى فى جزء صغير على اليمين شات بينى وبينك؟</p><time>١٠:٣٤ ص</time></div>
-        <div class="b gm"><p>أيوه، ده أحسن. هخلي على اليمين شات بيني وبينك، والشغل والمكاتب في النص، فتبقى شاشة واحدة تكتب فيها وتشوف كل حاجة. هبعتلك اللينك أول ما تبقى جاهزة.</p><time>١٠:٣٤ ص</time></div>
-        <div class="b me"><p>عايزها حاجه احترافيه</p><time>١٠:٣٥ ص</time></div>
-        <div class="b gm"><p>تمام. مش هبعتلك أي حاجة قبل ما تكون جاهزة ومظبوطة، هشوفها بنفسي الأول.</p><time>١٠:٣٥ ص</time></div>
+        <div class="empty">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="34" rx="10" fill="none" stroke="#c6c3c4" stroke-width="3"/><path d="M20 46l-2 10 12-10" fill="none" stroke="#c6c3c4" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="2.6" fill="#c6c3c4"/><circle cx="32" cy="29" r="2.6" fill="#c6c3c4"/><circle cx="42" cy="29" r="2.6" fill="#c6c3c4"/></svg>
+          <p>مفيش رسايل معروضة على الشاشة دي.</p>
+          <p class="sub">الرسايل الحقيقية على شاشة الإرسال. زرار «اكتب الأمر» بيفتحها.</p>
+        </div>
       </div>
       <div class="composer">
-        <label for="msg">اكتب رسالة</label>
-        <textarea id="msg" placeholder="اكتب هنا، وبعدين انسخها وابعتها في تليجرام"></textarea>
-        <div class="send">
-          <button id="copy" disabled>انسخ الرسالة</button>
-          <span class="note" id="hint">الشاشة دي نسخة عرض. الإرسال من تليجرام.</span>
-        </div>
+        <a class="primary" href="https://files.instinct.com/59y22cjef6ry" target="_blank" rel="noopener">اكتب الأمر</a>
+        <p class="note">الشاشة دي للعرض. الكتابة والإرسال من شاشة الإرسال.</p>
       </div>
     </aside>
   </div>
@@ -289,37 +288,6 @@
   }
   fit();
   window.addEventListener('resize', fit);
-
-  var thread = document.getElementById('thread');
-  thread.scrollTop = thread.scrollHeight;
-
-  var msg = document.getElementById('msg');
-  var btn = document.getElementById('copy');
-  var hint = document.getElementById('hint');
-
-  msg.addEventListener('input', function () {
-    btn.disabled = msg.value.trim().length === 0;
-  });
-
-  btn.addEventListener('click', function () {
-    var text = msg.value.trim();
-    if (!text) return;
-    function done() { hint.textContent = 'اتنسخت. الصقها في تليجرام وابعتها.'; }
-    function fallback() {
-      var area = document.createElement('textarea');
-      area.value = text;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      try { document.execCommand('copy'); done(); }
-      catch (e) { hint.textContent = 'مقدرتش أنسخ. علّم على النص وانسخه بإيدك.'; }
-      document.body.removeChild(area);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
-  });
 })();
 </script>
 </body>
